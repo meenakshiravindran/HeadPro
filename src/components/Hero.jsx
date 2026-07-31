@@ -5,7 +5,7 @@ import StarField from './StarField'
 import { IconArrow } from './icons'
 import { SHOP_URL } from '../data/links'
 
-const headline = 'Stay Fresh. Ride Clean. Every Single Time.'
+const headline = 'Your Head Deserves Its Own Layer.'
 
 export default function Hero() {
   const ref = useRef(null)

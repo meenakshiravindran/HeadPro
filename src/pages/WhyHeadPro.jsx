@@ -11,7 +11,7 @@ export default function WhyHeadPro() {
         eyebrow="Why HeadPro"
         title="The case for making it a daily habit."
         copy="Hygiene is personal. Your helmet should be too — here's why HeadPro belongs in every ride."
-        image="/images/ladakh.jpg"
+        image="/images/ladakh-mountains.jpg"
       />
       <WhyItMatters hideIntro />
       <Comparison />

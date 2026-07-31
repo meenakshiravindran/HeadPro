@@ -9,7 +9,7 @@ export default function FaqPage() {
         eyebrow="Support"
         title="Questions, answered."
         copy="Everything you need to know before your first ride with HeadPro."
-        image="/images/biketaxi.jpg"
+        image="/images/urban-rider.jpg"
       />
       <FAQ hideIntro />
       <FinalCTA />

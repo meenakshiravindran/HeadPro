@@ -5,6 +5,13 @@ const photos = [
   '/images/biketaxi.jpg',
   '/images/ladakh.jpg',
   '/images/tourist-scooter.jpg',
+  '/images/city-street-scooter.jpg',
+  '/images/kerala-silhouette.jpg',
+  '/images/ladakh-mountains.jpg',
+  '/images/night-blur.jpg',
+  '/images/night-rider2.jpg',
+  '/images/tropical-scooter.jpg',
+  '/images/urban-rider.jpg',
 ]
 
 export default function ReviewArt({ index = 0 }) {

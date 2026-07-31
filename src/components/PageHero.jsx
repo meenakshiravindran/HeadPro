@@ -1,8 +1,11 @@
 import { motion } from 'framer-motion'
+import StarField from './StarField'
+import { trustSignals } from '../data/content'
 
-export default function PageHero({ eyebrow, title, copy, image }) {
+export default function PageHero({ eyebrow, title, copy, image, chips = trustSignals.slice(0, 4) }) {
   return (
     <section className="page-hero">
+      <StarField count={60} className="page-hero-stars" />
       <div className="page-hero-glow page-hero-glow-a" />
       <div className="page-hero-glow page-hero-glow-b" />
       <div className={`container page-hero-grid ${image ? '' : 'no-image'}`}>
@@ -31,6 +34,20 @@ export default function PageHero({ eyebrow, title, copy, image }) {
               {copy}
             </motion.p>
           )}
+          {chips?.length > 0 && (
+            <motion.div
+              className="page-hero-chips"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.34 }}
+            >
+              {chips.map((c) => (
+                <span className="page-hero-chip" key={c}>
+                  {c}
+                </span>
+              ))}
+            </motion.div>
+          )}
         </div>
 
         {image && (
@@ -48,8 +65,12 @@ export default function PageHero({ eyebrow, title, copy, image }) {
       <style>{`
         .page-hero {
           position: relative;
-          padding: 168px 0 84px;
+          padding: 156px 0 88px;
           overflow: hidden;
+        }
+        .page-hero-stars {
+          z-index: 0;
+          opacity: 0.6;
         }
         .page-hero-glow {
           position: absolute;
@@ -72,10 +93,29 @@ export default function PageHero({ eyebrow, title, copy, image }) {
           background: radial-gradient(circle, rgba(61, 220, 151, 0.18), transparent 70%);
         }
         .page-hero-grid {
+          position: relative;
+          z-index: 1;
           display: grid;
           grid-template-columns: 1.15fr 0.85fr;
           gap: 56px;
           align-items: center;
+        }
+        .page-hero-chips {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          margin-top: 30px;
+        }
+        .page-hero-chip {
+          font-family: var(--display);
+          font-size: 12.5px;
+          font-weight: 600;
+          letter-spacing: 0.02em;
+          color: var(--text-dim);
+          padding: 8px 16px;
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          background: var(--surface);
         }
         .page-hero-grid.no-image {
           grid-template-columns: 1fr;

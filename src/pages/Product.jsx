@@ -12,7 +12,7 @@ export default function Product() {
         eyebrow="The Product"
         title="Every detail, engineered for the Indian ride."
         copy="From the fabric to the fit — see exactly what makes HeadPro the layer your helmet was always missing."
-        image="/images/rider-profile.jpg"
+        image="/images/night-rider2.jpg"
       />
       <Solution />
       <Features />

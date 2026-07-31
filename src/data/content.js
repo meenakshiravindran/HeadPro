@@ -8,12 +8,12 @@ export const trustSignals = [
 
 export const problems = [
   {
-    image: '/images/rider-profile.jpg',
+    image: '/images/kerala-silhouette.jpg',
     title: 'Your Helmet Is Dirtier Than You Think',
     copy: "Helmets trap sweat, oil, dead skin cells, and bacteria with every single ride. The foam padding inside a helmet is almost never washed — and in shared helmets at rental shops, petrol stations, and bike taxis, you're wearing what dozens of strangers left behind. It's not just uncomfortable. It's unhygienic.",
   },
   {
-    image: '/images/biketaxi.jpg',
+    image: '/images/urban-rider.jpg',
     title: "Shared Helmets Are Everyone's Problem",
     copy: 'From Rapido and Ola bike taxis to rental scooters in Goa, Manali, and Coorg — shared helmets are everywhere. And while most riders know it’s not ideal, there’s rarely an alternative. Until now. HeadPro was built precisely for this moment.',
   },
@@ -21,6 +21,11 @@ export const problems = [
     image: '/images/commuter.jpg',
     title: 'Helmet Hair Is Real — and Annoying',
     copy: "You arrive at a meeting, a date, or a college campus with flattened, oily, dishevelled hair. The ride was great. The arrival? Not so much. HeadPro's soft lining also keeps your hair in place, reducing friction and that dreaded helmet hair effect.",
+  },
+  {
+    image: '/images/night-blur.jpg',
+    title: "That Smell Isn't Yours",
+    copy: "Foam padding absorbs everything and releases none of it. Sweat, oil, and bacteria build up ride after ride until every helmet — yours or borrowed — carries a smell that never fully airs out. HeadPro gives you a clean layer every time, so the only thing you bring home is the ride.",
   },
 ]
 
@@ -111,7 +116,7 @@ export const whoCanWear = [
 export const scenarios = [
   {
     emoji: '🏙️',
-    image: '/images/commuter.jpg',
+    image: '/images/city-street-scooter.jpg',
     title: 'The Daily Commuter',
     copy: "You ride 45 minutes each way to work in Chennai's heat. By the time you arrive, your helmet liner has absorbed the sweat so your hair arrives looking far more presentable than before. A fresh liner for the ride home makes the evening commute equally clean.",
   },
@@ -129,7 +134,7 @@ export const scenarios = [
   },
   {
     emoji: '🌴',
-    image: '/images/tourist-scooter.jpg',
+    image: '/images/tropical-scooter.jpg',
     title: 'The Tourist on a Rental',
     copy: "You've rented a scooter in Goa for the week. The rental shop's helmet is functional but clearly well-used. Your HeadPro pack in your day bag means every single ride feels completely clean.",
   },

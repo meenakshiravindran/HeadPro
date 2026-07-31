@@ -1,16 +1,33 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { problems } from '../data/content'
 
 export default function Problem() {
   const ref = useRef(null)
+  const trackRef = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
 
-  const trackX = useTransform(scrollYProgress, [0.08, 0.92], ['2%', '-64%'])
+  const [maxShift, setMaxShift] = useState(0)
+
+  useEffect(() => {
+    function measure() {
+      if (!trackRef.current) return
+      const trackWidth = trackRef.current.scrollWidth
+      const viewportWidth = window.innerWidth
+      setMaxShift(Math.max(trackWidth - viewportWidth + 24, 0))
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [])
+
+  const trackX = useTransform(scrollYProgress, [0.08, 0.92], [0, -(maxShift || 0.01)])
   const headOpacity = useTransform(scrollYProgress, [0, 0.12], [1, 0.35])
 
+  const sectionStyle = maxShift > 0 ? { height: `calc(100vh + ${Math.round(maxShift * 1.4)}px)` } : undefined
+
   return (
-    <section ref={ref} className="problem">
+    <section ref={ref} className="problem" style={sectionStyle}>
       <div className="problem-sticky">
         <div className="container">
           <motion.div className="section-head problem-head" style={{ opacity: headOpacity }}>
@@ -23,7 +40,7 @@ export default function Problem() {
           </motion.div>
         </div>
 
-        <motion.div className="problem-track" style={{ x: trackX }}>
+        <motion.div className="problem-track" ref={trackRef} style={{ x: trackX }}>
           {problems.map((p, i) => (
             <div className="problem-card" key={p.title}>
               <div className="problem-photo">
@@ -53,21 +70,24 @@ export default function Problem() {
           flex-direction: column;
           justify-content: center;
           overflow: hidden;
-          padding-top: 60px;
+          padding-top: clamp(20px, 5vh, 60px);
+        }
+        .problem-head {
+          margin-bottom: clamp(16px, 3.5vh, 56px);
         }
         .problem-head h2 {
-          font-size: clamp(28px, 4vw, 46px);
+          font-size: clamp(24px, 4vw, 46px);
         }
         .problem-track {
           display: flex;
           gap: 32px;
-          padding: 40px 24px 0 24px;
+          padding: clamp(16px, 3.5vh, 40px) 24px 0 24px;
           width: max-content;
         }
         .problem-card {
           position: relative;
           width: min(70vw, 460px);
-          min-height: 460px;
+          min-height: clamp(300px, 54vh, 460px);
           background: var(--surface);
           border: 1px solid var(--border);
           border-radius: 24px;
@@ -77,7 +97,7 @@ export default function Problem() {
           backdrop-filter: blur(6px);
         }
         .problem-photo {
-          height: 200px;
+          height: clamp(100px, 18vh, 200px);
           flex-shrink: 0;
         }
         .problem-photo img {
@@ -87,10 +107,10 @@ export default function Problem() {
           filter: saturate(1.05) brightness(0.9);
         }
         .problem-card-body {
-          padding: 32px 36px 36px;
+          padding: clamp(16px, 3vh, 32px) clamp(20px, 3vw, 36px) clamp(18px, 3vh, 36px);
           display: flex;
           flex-direction: column;
-          gap: 16px;
+          gap: clamp(8px, 1.5vh, 16px);
         }
         .problem-index {
           font-family: var(--display);

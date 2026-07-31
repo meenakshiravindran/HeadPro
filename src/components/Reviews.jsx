@@ -5,7 +5,7 @@ import Reveal from './Reveal'
 import ReviewArt from './ReviewArt'
 import { reviews } from '../data/content'
 
-const AUTO_MS = 4200
+const AUTO_MS = 3000
 const n = reviews.length
 
 function offsetFor(index, active) {

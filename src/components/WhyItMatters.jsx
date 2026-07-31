@@ -19,7 +19,7 @@ export default function WhyItMatters({ hideIntro = false }) {
 
         <div className="why-layout">
           <Reveal direction="left" className="why-photo">
-            <img src="/images/commuter.jpg" alt="Rider commuting in city traffic" loading="lazy" />
+            <img src="/images/kerala-silhouette.jpg" alt="Rider on a motorcycle at sunset" loading="lazy" />
           </Reveal>
 
           <Stagger className="why-grid" staggerDelay={0.1}>
